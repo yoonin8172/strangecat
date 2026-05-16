@@ -1,0 +1,304 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #fff;
+    color: #111;
+    font-family: "Noto Serif KR", "Apple SD Gothic Neo", serif;
+}
+
+#app,
+.game {
+    width: 100%;
+    height: 100dvh;
+}
+
+.game {
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+    touch-action: none;
+    user-select: none;
+}
+
+.cat {
+    position: relative;
+    z-index: 2;
+    width: min(var(--cat-width), var(--cat-max-width));
+    max-height: var(--cat-max-height);
+    object-fit: contain;
+    transform: translate(var(--cat-x), var(--cat-y));
+    transition: width 160ms ease, transform 160ms ease;
+    -webkit-user-drag: none;
+}
+
+.is-popped .cat {
+    animation: cat-pop 520ms cubic-bezier(0.2, 1.35, 0.32, 1);
+}
+
+.is-swapping .cat {
+    opacity: 0;
+    transform: translate(var(--cat-x), var(--cat-y)) scale(0.82);
+    transition: opacity 80ms ease-out, transform 80ms ease-out;
+}
+
+.is-shaking {
+    animation: game-shake 420ms ease-out;
+}
+
+.float-texts,
+.effect-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.float-texts {
+    z-index: 1;
+}
+
+.effect-layer {
+    z-index: 3;
+}
+
+.float-text {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: clamp(18px, 5.2vw, 30px);
+    line-height: 1;
+    white-space: nowrap;
+    animation: float-text 3.4s ease-in-out infinite;
+}
+
+.is-pop-texts .float-text {
+    animation: none;
+}
+
+.touch-paw,
+.purr-pop,
+.heart,
+.smoke,
+.fog,
+.shockwave {
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.touch-paw {
+    z-index: 5;
+    font-size: 32px;
+    animation: paw-trail 620ms ease-out forwards;
+}
+
+.purr-pop {
+    z-index: 4;
+    font-size: 22px;
+    white-space: nowrap;
+    animation: purr-rise 1100ms ease-out forwards;
+}
+
+.heart {
+    z-index: 4;
+    color: #ff4c7c;
+    font-family: "Apple SD Gothic Neo", sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    animation: heart-float 1300ms ease-out forwards;
+}
+
+.smoke {
+    z-index: 4;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(170, 170, 170, 0.36);
+    filter: blur(3px);
+    animation: smoke-burst 460ms ease-out forwards;
+}
+
+.fog {
+    z-index: 3;
+    width: var(--fog-size);
+    height: calc(var(--fog-size) * 0.72);
+    border-radius: 999px;
+    background:
+        radial-gradient(circle at 32% 42%, rgba(255, 255, 255, 0.88), transparent 44%),
+        radial-gradient(circle at 68% 50%, rgba(220, 220, 220, 0.62), transparent 48%),
+        rgba(205, 205, 205, 0.28);
+    filter: blur(8px);
+    animation: fog-burst 560ms ease-out forwards;
+}
+
+.shockwave {
+    z-index: 4;
+    width: 70px;
+    height: 70px;
+    border: 3px solid rgba(30, 30, 30, 0.3);
+    border-radius: 50%;
+    animation: shockwave 420ms ease-out forwards;
+}
+
+.impact-flash {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0.74);
+    animation: impact-flash 150ms ease-out forwards;
+}
+
+@keyframes cat-pop {
+    0% {
+        transform: translate(var(--cat-x), var(--cat-y)) scale(1);
+    }
+
+    35% {
+        transform: translate(var(--cat-x), calc(var(--cat-y) - 38px)) scale(1.08, 0.94);
+    }
+
+    68% {
+        transform: translate(var(--cat-x), calc(var(--cat-y) + 8px)) scale(0.98, 1.02);
+    }
+
+    100% {
+        transform: translate(var(--cat-x), var(--cat-y)) scale(1);
+    }
+}
+
+@keyframes game-shake {
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0);
+    }
+
+    18% {
+        transform: translate(-7px, 3px) rotate(-0.4deg);
+    }
+
+    36% {
+        transform: translate(6px, -4px) rotate(0.35deg);
+    }
+
+    54% {
+        transform: translate(-4px, -2px) rotate(-0.25deg);
+    }
+
+    72% {
+        transform: translate(3px, 2px) rotate(0.15deg);
+    }
+}
+
+@keyframes float-text {
+    0%,
+    100% {
+        transform: translate(-50%, -50%);
+    }
+
+    50% {
+        transform: translate(-50%, calc(-50% - 10px));
+    }
+}
+
+@keyframes paw-trail {
+    from {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.86) rotate(-14deg);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(-50%, -84%) scale(1.2) rotate(14deg);
+    }
+}
+
+@keyframes purr-rise {
+    from {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(-50%, -170%) scale(1.05);
+    }
+}
+
+@keyframes heart-float {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--drift-x)), -185%) scale(1.2);
+    }
+}
+
+@keyframes smoke-burst {
+    from {
+        opacity: 0.75;
+        transform: translate(-50%, -50%) scale(0.4);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--smoke-x)), calc(-50% + var(--smoke-y))) scale(1.75);
+    }
+}
+
+@keyframes fog-burst {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.35);
+    }
+
+    18% {
+        opacity: 0.9;
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--fog-x)), calc(-50% + var(--fog-y))) scale(1.55);
+    }
+}
+
+@keyframes shockwave {
+    from {
+        opacity: 0.75;
+        transform: translate(-50%, -50%) scale(0.2);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(4.2);
+    }
+}
+
+@keyframes impact-flash {
+    from {
+        opacity: 0.9;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@media (min-width: 720px) {
+    .game:not(.is-popped) .cat {
+        max-height: 760px;
+    }
+}
