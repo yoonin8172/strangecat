@@ -17,7 +17,7 @@ const GAME_CONFIG = {
         popMaxWidth: "660px",
         popMaxHeight: "none",
         popTranslateX: "-11vw",
-        popTranslateY: "-9vh",
+        popTranslateY: "-10vh",
     },
 
     // 터치 구역은 고양이 이미지 사각형 기준 비율입니다. 0은 왼쪽/위, 1은 오른쪽/아래입니다.
